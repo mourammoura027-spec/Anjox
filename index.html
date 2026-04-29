@@ -1,0 +1,84 @@
+<!-- Especiais -->
+<h3 class="text-xl font-bold text-white mb-4 flex items-center gap-2">
+    <i class="fa-solid fa-lock-open text-yellow-400"></i> ESPECIAIS
+</h3>
+
+<div class="grid md:grid-cols-1 gap-4">
+    <!-- futuros itens aqui -->
+</div>
+
+</div> <!-- fecha seção ITENS FIXOS -->
+</div> <!-- fecha container principal -->
+
+<!-- SCRIPT DOS BOTÕES -->
+<script>
+    // ===== CASH =====
+    let cashQtd = 1000;
+    const cashStep = 1000;
+    const cashPriceUnit = 1;
+
+    const valorCash = document.getElementById("valorCash");
+    const precoCash = document.getElementById("precoCash");
+    const linkCash = document.getElementById("linkCash");
+
+    document.getElementById("maisCash").onclick = () => {
+        cashQtd += cashStep;
+        atualizarCash();
+    };
+
+    document.getElementById("menosCash").onclick = () => {
+        if (cashQtd > cashStep) {
+            cashQtd -= cashStep;
+            atualizarCash();
+        }
+    };
+
+    function atualizarCash() {
+        valorCash.value = cashQtd;
+
+        let total = (cashQtd / 1000) * cashPriceUnit;
+        precoCash.innerText = total.toFixed(2).replace(".", ",");
+
+        linkCash.href =
+            "https://wa.me/5544991148268?text=Olá!%20Quero%20comprar%20Cash%20-%20Quantidade:%20" +
+            cashQtd +
+            "%20-%20Valor:%20R$%20" +
+            precoCash.innerText;
+    }
+
+    // ===== COINS =====
+    let coinQtd = 1;
+    const coinPriceUnit = 10;
+
+    const valorCoin = document.getElementById("valorCoin");
+    const precoCoin = document.getElementById("precoCoin");
+    const linkCoin = document.getElementById("linkCoin");
+
+    document.getElementById("maisCoin").onclick = () => {
+        coinQtd++;
+        atualizarCoin();
+    };
+
+    document.getElementById("menosCoin").onclick = () => {
+        if (coinQtd > 1) {
+            coinQtd--;
+            atualizarCoin();
+        }
+    };
+
+    function atualizarCoin() {
+        valorCoin.value = coinQtd;
+
+        let total = coinQtd * coinPriceUnit;
+        precoCoin.innerText = total.toFixed(2).replace(".", ",");
+
+        linkCoin.href =
+            "https://wa.me/5544991148268?text=Olá!%20Quero%20comprar%20Coin%20-%20Quantidade:%20" +
+            coinQtd +
+            "%20-%20Valor:%20R$%20" +
+            precoCoin.innerText;
+    }
+</script>
+
+</body>
+</html>
